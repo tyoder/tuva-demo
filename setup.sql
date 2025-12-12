@@ -1,0 +1,25 @@
+CREATE DATABASE TUVA_PROJECT;
+USE DATABASE TUVA_PROJECT;
+CREATE SCHEMA TUVA_PROJECT.DEV;
+CREATE SCHEMA TUVA_PROJECT.PROD;
+
+
+USE ROLE ACCOUNTADMIN;
+USE DATABASE TUVA_PROJECT;
+USE SCHEMA PUBLIC;
+
+CREATE SECRET github_token
+  TYPE = password
+  USERNAME = 'tyoder'
+  PASSWORD = '';
+
+CREATE OR REPLACE NETWORK RULE github_network_rule
+  MODE = EGRESS
+  TYPE = HOST_PORT
+  VALUE_LIST = ('github.com', 'raw.githubusercontent.com', 'hub.getdbt.com', 'codeload.github.com');
+
+CREATE OR REPLACE EXTERNAL ACCESS INTEGRATION dbt_access_integration
+  ALLOWED_NETWORK_RULES = (github_network_rule)
+  ENABLED = TRUE;
+
+GRANT USAGE ON INTEGRATION dbt_access_integration TO ROLE accountadmin;

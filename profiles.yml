@@ -1,0 +1,9 @@
+tuva:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: ACCOUNTADMIN
+      warehouse: COMPUTE_WH
+      database: TUVA_PROJECT
+      schema: DEV
